@@ -1,26 +1,286 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Brand Palette */
+  --color-midnight: var(--im-midnight-black);
+  --color-pure-white: var(--im-pure-white);
+  --color-indie-red: var(--im-indie-red);
+  --color-charcoal: var(--im-charcoal);
+  --color-offwhite: var(--im-off-white);
+  --color-muted-grey: var(--im-muted-grey);
+  --color-light-red: var(--im-light-red);
+
+  /* Semantic Aliases */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--im-charcoal);
+  --color-light-paper: var(--im-off-white);
+  --color-brand-accent: var(--im-indie-red);
+
+  /* Typography */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bebas-neue), Impact, sans-serif;
+  --font-display: var(--font-bebas-neue), Impact, sans-serif;
+  --font-editorial: var(--font-playfair), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Breakpoints */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 90rem;
+
+  /* Shadcn UI Tokens */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Radii (crisp editorial edges) */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Core IndieMehfil Brand Tokens */
+  --im-midnight-black: #080808;
+  --im-pure-white: #ffffff;
+  --im-indie-red: #ed1c24;
+  --im-charcoal: #242424;
+  --im-off-white: #f5f3f0;
+  --im-muted-grey: #888888;
+  --im-light-red: #ff454b;
+
+  /* Layout & Spacing Tokens */
+  --im-container-max: 80rem;
+  --im-reading-max: 45rem;
+  --im-section-space-y: clamp(4rem, 7vw, 7rem);
+
+  /* Motion & Elevation Tokens */
+  --im-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --im-transition-fast: 150ms var(--im-ease);
+  --im-transition-base: 240ms var(--im-ease);
+  --im-transition-slow: 420ms var(--im-ease);
+  --im-shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+
+  /* Shadcn Surface Mapping */
+  --background: var(--im-midnight-black);
+  --foreground: var(--im-pure-white);
+  --card: var(--im-charcoal);
+  --card-foreground: var(--im-pure-white);
+  --popover: #141414;
+  --popover-foreground: var(--im-pure-white);
+  --primary: var(--im-indie-red);
+  --primary-foreground: var(--im-pure-white);
+  --secondary: var(--im-charcoal);
+  --secondary-foreground: var(--im-pure-white);
+  --muted: #1b1b1b;
+  --muted-foreground: var(--im-muted-grey);
+  --accent: var(--im-indie-red);
+  --accent-foreground: var(--im-pure-white);
+  --destructive: var(--im-indie-red);
+  --border: rgba(255, 255, 255, 0.14);
+  --input: rgba(255, 255, 255, 0.18);
+  --ring: var(--im-indie-red);
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--im-midnight-black);
+    color: var(--im-pure-white);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--im-midnight-black);
+    color: var(--im-pure-white);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  ::selection {
+    background-color: var(--im-indie-red);
+    color: var(--im-pure-white);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* -------------------------------------------------------------------------- */
+/* Reusable Typography Utilities                                              */
+/* -------------------------------------------------------------------------- */
+
+.text-hero,
+.heading-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 8vw, 6.75rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.text-section-heading,
+.heading-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.text-subsection-heading,
+.heading-subsection {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+
+.text-eyebrow,
+.label-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.text-editorial-accent,
+.accent-editorial {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Reusable Layout, Section & Card Conventions                                */
+/* -------------------------------------------------------------------------- */
+
+.container-editorial {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--im-container-max);
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-editorial {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-editorial {
+    padding-inline: 2rem;
+  }
+}
+
+.section-spacing {
+  padding-block: var(--im-section-space-y);
+}
+
+.section-dark {
+  background-color: var(--im-midnight-black);
+  color: var(--im-pure-white);
+}
+
+.section-charcoal {
+  background-color: var(--im-charcoal);
+  color: var(--im-pure-white);
+}
+
+.section-offwhite {
+  background-color: var(--im-off-white);
+  color: var(--im-midnight-black);
+}
+
+.card-editorial {
+  background-color: var(--im-charcoal);
+  color: var(--im-pure-white);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  transition:
+    border-color var(--im-transition-base),
+    transform var(--im-transition-base);
+}
+
+.card-editorial:hover {
+  border-color: var(--im-indie-red);
+}
+
+.card-editorial-light {
+  background-color: var(--im-pure-white);
+  color: var(--im-midnight-black);
+  border: 1px solid rgba(8, 8, 8, 0.14);
+  border-radius: 6px;
+  transition:
+    border-color var(--im-transition-base),
+    transform var(--im-transition-base);
+}
+
+.card-editorial-light:hover {
+  border-color: var(--im-indie-red);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Motion & Texture Helpers                                                   */
+/* -------------------------------------------------------------------------- */
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.bg-grain {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 0
+  );
+  background-size: 20px 20px;
 }
