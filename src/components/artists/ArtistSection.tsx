@@ -3,7 +3,6 @@ import type { Artist } from "@/types";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { BrandButton } from "@/components/common/BrandButton";
 import { MotionReveal } from "@/components/common/MotionReveal";
-import { FeaturedArtist } from "./FeaturedArtist";
 import { ArtistCard } from "./ArtistCard";
 
 interface ArtistSectionProps {
@@ -15,11 +14,9 @@ export function ArtistSection({ artists }: ArtistSectionProps) {
     return null;
   }
 
-  const [leadArtist, ...secondaryArtists] = artists;
-  const additionalArtists = secondaryArtists.slice(0, 3);
-
   return (
     <SectionContainer
+      id="featured-artists"
       surface="midnight"
       className="border-t border-white/12"
       aria-labelledby="featured-artists-heading"
@@ -42,12 +39,12 @@ export function ArtistSection({ artists }: ArtistSectionProps) {
               className="heading-section text-white"
             >
               The Voices Behind{" "}
-              <span className="text-[#ED1C24]">The Music.</span>
+              <span className="text-[#ED1C24]">The Mehfils</span>
             </h2>
 
             <p className="max-w-xl text-base leading-relaxed text-[#F5F3F0]/80 sm:text-lg">
-              Meet the independent artists who turn ordinary evenings into
-              unforgettable musical experiences.
+              Meet the independent artists who bring every IndieMehfil gathering
+              to life.
             </p>
           </div>
 
@@ -60,34 +57,16 @@ export function ArtistSection({ artists }: ArtistSectionProps) {
         </div>
       </MotionReveal>
 
-      {/* Asymmetrical Editorial Grid: 1 Dominant Featured Artist + 3 Editorial Cards */}
-      <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:items-stretch">
-        <div className="lg:col-span-6">
-          <FeaturedArtist artist={leadArtist} />
-        </div>
-
-        <div className="flex flex-col justify-between gap-6 lg:col-span-6">
-          {additionalArtists.map((artist, idx) => (
-            <MotionReveal
-              key={artist.id}
-              delay={0.06 * (idx + 1)}
-              className="flex-1"
-            >
-              <ArtistCard
-                artist={artist}
-                variant="editorial"
-                indexLabel={`0${idx + 2}`}
-                className="h-full"
-              />
-            </MotionReveal>
-          ))}
-        </div>
+      {/* Editorial Multi-Column Roster Grid */}
+      <div className="mt-10 grid grid-cols-2 gap-3.5 sm:gap-6 lg:grid-cols-3">
+        {artists.map((artist) => (
+          <ArtistCard key={artist.id} artist={artist} />
+        ))}
       </div>
 
-      {/* Section Footer CTA */}
       <div className="mt-12 flex flex-col items-start justify-between gap-5 border-t border-white/12 pt-8 sm:flex-row sm:items-center">
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#888888]">
-          Curated Showcase Roster //{" "}
+          Official Roster {"//"}{" "}
           <span className="text-white">Independent. Original. Unfiltered.</span>
         </p>
 

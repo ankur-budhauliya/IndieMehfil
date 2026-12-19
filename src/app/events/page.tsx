@@ -1,65 +1,52 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import type { CityCode } from "@/types";
-import { siteConfig } from "@/config/site";
-import { eventsService } from "@/services";
+import { artistsService, eventsService } from "@/services";
+import { SectionContainer } from "@/components/ui/SectionContainer";
 import { SectionHeader } from "@/components/common/SectionHeader";
-import { EventsCatalog } from "@/components/events/EventsCatalog";
+import { FeaturedEventCard } from "@/components/events/FeaturedEventCard";
+import { PastMehfilsSection } from "@/components/events/PastMehfilsSection";
 
 export const metadata: Metadata = {
-  title: "Upcoming Mehfils & Listening Sessions",
+  title: "Events — Upcoming & Past Mehfils",
   description:
-    "Discover and book intimate independent live music sessions across Mumbai, New Delhi, Bengaluru, Jaipur, and Pune.",
+    "View IndieMehfil's confirmed upcoming musical session and explore our archive of past gatherings.",
 };
 
-const validCities = new Set(siteConfig.cities.map((c) => c.code));
+export default async function EventsPage() {
+  const [eventsRes, pastPhotos, artistsRes] = await Promise.all([
+    eventsService.getEvents(),
+    eventsService.getPastEventArchive(),
+    artistsService.getFeaturedArtists(),
+  ]);
 
-async function EventsContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ city?: string }>;
-}) {
-  const resolved = await searchParams;
-  const cityParam = resolved.city as CityCode | undefined;
-  const initialCity: CityCode =
-    cityParam && validCities.has(cityParam) ? cityParam : "all";
+  const upcomingEvent = eventsRes.items[0];
+  const featuredArtists = artistsRes.data;
 
-  const res = await eventsService.getEvents({ pageSize: 24 });
-
-  return <EventsCatalog initialEvents={res.items} initialCity={initialCity} />;
-}
-
-export default function EventsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ city?: string }>;
-}) {
   return (
-    <section className="bg-[#080808] py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <>
+      <SectionContainer surface="midnight">
         <SectionHeader
-          eyebrow="Live Calendar"
-          title="Upcoming Mehfils"
-          description="Filter by city chapter or sonic texture. Every venue capacity is capped to protect room acoustics."
+          eyebrow="Next Mehfil"
+          title="Upcoming Event"
+          description="IndieMehfil generally organizes one intimate musical gathering each month."
           theme="dark"
           className="mb-12"
         />
 
-        <Suspense
-          fallback={
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, idx) => (
-                <div
-                  key={idx}
-                  className="h-[430px] animate-pulse rounded-2xl border border-white/10 bg-[#242424]"
-                />
-              ))}
-            </div>
-          }
-        >
-          <EventsContent searchParams={searchParams} />
-        </Suspense>
-      </div>
-    </section>
+        {upcomingEvent ? (
+          <FeaturedEventCard event={upcomingEvent} artists={featuredArtists} />
+        ) : (
+          <div className="rounded-sm border border-white/12 bg-[#242424] p-12 text-center">
+            <h2 className="font-display text-3xl text-white uppercase">
+              No Upcoming Event Listed Right Now
+            </h2>
+            <p className="mt-2 text-sm text-[#888888]">
+              Check back soon for next month’s confirmed mehfil.
+            </p>
+          </div>
+        )}
+      </SectionContainer>
+
+      <PastMehfilsSection photos={pastPhotos} />
+    </>
   );
 }

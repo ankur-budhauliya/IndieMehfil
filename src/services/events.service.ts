@@ -1,41 +1,31 @@
 import { envConfig } from "@/config/env";
-import { MOCK_EVENTS } from "@/data/events.mock";
+import {
+  ALL_EVENTS,
+  PAST_EVENT_ARCHIVE,
+  UPCOMING_EVENTS,
+} from "@/data/events";
 import type {
   ApiResponse,
-  BookingConfirmation,
-  BookingRequest,
   Event,
   EventFilterParams,
   PaginatedResponse,
+  PastEventPhoto,
 } from "@/types";
 import { ApiClientError, httpClient } from "./http-client";
 
-const MOCK_SNAPSHOT_TIMESTAMP = "2026-12-11T00:00:00.000Z";
+const MOCK_SNAPSHOT_TIMESTAMP = "2026-12-19T00:00:00.000Z";
 
-function filterMockEvents(filters: EventFilterParams = {}): Event[] {
+function filterEvents(filters: EventFilterParams = {}): Event[] {
   const query = filters.search?.trim().toLowerCase() ?? "";
 
-  return MOCK_EVENTS.filter((event) => {
+  return UPCOMING_EVENTS.filter((event) => {
     if (filters.featuredOnly && !event.featured) return false;
-    if (filters.city && filters.city !== "all" && event.city !== filters.city) {
-      return false;
-    }
-    if (
-      filters.genre &&
-      filters.genre !== "all" &&
-      event.genre !== filters.genre
-    ) {
-      return false;
-    }
     if (query) {
       const searchable = [
         event.title,
-        event.subtitle,
-        event.cityLabel,
-        event.genreLabel,
-        event.venue.name,
-        ...event.headlinerNames,
-        ...event.soundTags,
+        event.presentedBy,
+        event.venue.fullLabel,
+        ...event.featuring,
       ]
         .join(" ")
         .toLowerCase();
@@ -43,7 +33,9 @@ function filterMockEvents(filters: EventFilterParams = {}): Event[] {
       if (!searchable.includes(query)) return false;
     }
     return true;
-  }).sort((a, b) => new Date(a.dateIso).getTime() - new Date(b.dateIso).getTime());
+  }).sort(
+    (a, b) => new Date(a.dateIso).getTime() - new Date(b.dateIso).getTime()
+  );
 }
 
 export const eventsService = {
@@ -53,8 +45,6 @@ export const eventsService = {
     if (!envConfig.useMockData) {
       return httpClient.get<PaginatedResponse<Event>>("/events", {
         query: {
-          city: filters.city,
-          genre: filters.genre,
           search: filters.search,
           featuredOnly: filters.featuredOnly,
           page: filters.page ?? 1,
@@ -63,7 +53,7 @@ export const eventsService = {
       });
     }
 
-    const filtered = filterMockEvents(filters);
+    const filtered = filterEvents(filters);
     const page = filters.page ?? 1;
     const pageSize = filters.pageSize ?? 12;
     const startIndex = (page - 1) * pageSize;
@@ -85,10 +75,18 @@ export const eventsService = {
     }
 
     return {
-      data: filterMockEvents({ featuredOnly: true }),
+      data: filterEvents({ featuredOnly: true }),
       timestamp: MOCK_SNAPSHOT_TIMESTAMP,
       source: "mock",
     };
+  },
+
+  async getPastEventArchive(): Promise<PastEventPhoto[]> {
+    if (!envConfig.useMockData) {
+      return httpClient.get<PastEventPhoto[]>("/events/archive");
+    }
+
+    return PAST_EVENT_ARCHIVE;
   },
 
   async getEventBySlug(slug: string): Promise<ApiResponse<Event | null>> {
@@ -99,7 +97,7 @@ export const eventsService = {
         if (error instanceof ApiClientError && error.status === 404) {
           return {
             data: null,
-            timestamp: new Date().toISOString(),
+            timestamp: MOCK_SNAPSHOT_TIMESTAMP,
             source: "api",
           };
         }
@@ -107,7 +105,7 @@ export const eventsService = {
       }
     }
 
-    const match = MOCK_EVENTS.find((event) => event.slug === slug) ?? null;
+    const match = ALL_EVENTS.find((event) => event.slug === slug) ?? null;
     return {
       data: match,
       timestamp: MOCK_SNAPSHOT_TIMESTAMP,
@@ -121,53 +119,6 @@ export const eventsService = {
       return res.items.map((item) => item.slug);
     }
 
-    return MOCK_EVENTS.map((event) => event.slug);
-  },
-
-  async createBooking(
-    payload: BookingRequest
-  ): Promise<ApiResponse<BookingConfirmation>> {
-    if (!envConfig.useMockData) {
-      return httpClient.post<ApiResponse<BookingConfirmation>>(
-        "/bookings",
-        payload
-      );
-    }
-
-    await new Promise((resolve) => setTimeout(resolve, 450));
-
-    const event = MOCK_EVENTS.find((item) => item.id === payload.eventId);
-    const tier = event?.ticketTiers.find((t) => t.id === payload.tierId);
-
-    if (!event || !tier) {
-      throw new ApiClientError({
-        status: 404,
-        code: "TICKET_TIER_NOT_FOUND",
-        message: "Selected event or ticket tier could not be found.",
-      });
-    }
-
-    const referenceSuffix = Math.random()
-      .toString(36)
-      .substring(2, 7)
-      .toUpperCase();
-
-    return {
-      data: {
-        bookingReference: `IM-${event.city.slice(0, 3).toUpperCase()}-${referenceSuffix}`,
-        eventId: event.id,
-        eventTitle: event.title,
-        tierName: tier.name,
-        quantity: payload.quantity,
-        totalAmountInr: tier.priceInr * payload.quantity,
-        attendeeName: payload.attendeeName,
-        attendeeEmail: payload.attendeeEmail,
-        status: "CONFIRMED",
-        createdAt: new Date().toISOString(),
-      },
-      message: "Pass reserved successfully.",
-      timestamp: new Date().toISOString(),
-      source: "mock",
-    };
+    return ALL_EVENTS.map((event) => event.slug);
   },
 };

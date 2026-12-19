@@ -1,5 +1,5 @@
 import { envConfig } from "@/config/env";
-import { ARTISTS as MOCK_ARTISTS } from "@/data/artists";
+import { ARTISTS } from "@/data/artists";
 import type {
   ApiResponse,
   Artist,
@@ -10,36 +10,15 @@ import type {
 } from "@/types";
 import { ApiClientError, httpClient } from "./http-client";
 
-const MOCK_SNAPSHOT_TIMESTAMP = "2026-12-11T00:00:00.000Z";
+const MOCK_SNAPSHOT_TIMESTAMP = "2026-12-19T00:00:00.000Z";
 
-function filterMockArtists(filters: ArtistFilterParams = {}): Artist[] {
+function filterArtists(filters: ArtistFilterParams = {}): Artist[] {
   const query = filters.search?.trim().toLowerCase() ?? "";
 
-  return MOCK_ARTISTS.filter((artist) => {
+  return ARTISTS.filter((artist) => {
     if (filters.featuredOnly && !artist.featured) return false;
-    if (
-      filters.city &&
-      filters.city !== "all" &&
-      artist.originCity !== filters.city
-    ) {
-      return false;
-    }
-    if (
-      filters.genre &&
-      filters.genre !== "all" &&
-      artist.primaryGenre !== filters.genre
-    ) {
-      return false;
-    }
     if (query) {
-      const searchable = [
-        artist.name,
-        artist.moniker,
-        artist.originCityLabel,
-        artist.tagline,
-        ...artist.genreLabels,
-        ...artist.instruments,
-      ]
+      const searchable = [artist.name, artist.verifiedRoleLabel]
         .join(" ")
         .toLowerCase();
 
@@ -56,15 +35,13 @@ export const artistsService = {
     if (!envConfig.useMockData) {
       return httpClient.get<PaginatedResponse<Artist>>("/artists", {
         query: {
-          city: filters.city,
-          genre: filters.genre,
           search: filters.search,
           featuredOnly: filters.featuredOnly,
         },
       });
     }
 
-    const items = filterMockArtists(filters);
+    const items = filterArtists(filters);
     return {
       items,
       page: 1,
@@ -81,7 +58,7 @@ export const artistsService = {
     }
 
     return {
-      data: filterMockArtists({ featuredOnly: true }),
+      data: filterArtists({ featuredOnly: true }),
       timestamp: MOCK_SNAPSHOT_TIMESTAMP,
       source: "mock",
     };
@@ -95,7 +72,7 @@ export const artistsService = {
         if (error instanceof ApiClientError && error.status === 404) {
           return {
             data: null,
-            timestamp: new Date().toISOString(),
+            timestamp: MOCK_SNAPSHOT_TIMESTAMP,
             source: "api",
           };
         }
@@ -103,7 +80,7 @@ export const artistsService = {
       }
     }
 
-    const match = MOCK_ARTISTS.find((artist) => artist.slug === slug) ?? null;
+    const match = ARTISTS.find((artist) => artist.slug === slug) ?? null;
     return {
       data: match,
       timestamp: MOCK_SNAPSHOT_TIMESTAMP,
@@ -117,7 +94,7 @@ export const artistsService = {
       return res.items.filter((artist) => slugs.includes(artist.slug));
     }
 
-    return MOCK_ARTISTS.filter((artist) => slugs.includes(artist.slug));
+    return ARTISTS.filter((artist) => slugs.includes(artist.slug));
   },
 
   async getAllArtistSlugs(): Promise<string[]> {
@@ -126,7 +103,7 @@ export const artistsService = {
       return res.items.map((item) => item.slug);
     }
 
-    return MOCK_ARTISTS.map((artist) => artist.slug);
+    return ARTISTS.map((artist) => artist.slug);
   },
 
   async submitArtistApplication(
@@ -148,7 +125,7 @@ export const artistsService = {
         status: "RECEIVED",
         submittedAt: new Date().toISOString(),
         message:
-          "Your live session demo has been queued for our city listening panel.",
+          "Demonstration Preview: Your submission passed frontend validation.",
       },
       timestamp: new Date().toISOString(),
       source: "mock",

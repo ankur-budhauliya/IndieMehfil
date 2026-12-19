@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { ExternalLink, Handshake, Mail, MapPin, Mic2, Sparkles } from "lucide-react";
+import { ExternalLink, Handshake, Mail, MapPin, Mic2, Phone, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { CONTACT_SUBJECTS, type ContactFormValues } from "@/lib/validators";
 import { SectionContainer } from "@/components/ui/SectionContainer";
@@ -139,15 +139,32 @@ export default function ContactPage({
               })}
             </div>
 
-            {/* Verified Social Links Slot */}
-            <div className="rounded-sm border border-white/12 bg-[#242424]/60 p-5">
+            {/* Direct Official Contact & Social Channels */}
+            <div className="space-y-4 rounded-sm border border-white/12 bg-[#242424]/60 p-5">
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#ED1C24]">
                 <Handshake className="h-4 w-4" aria-hidden="true" />
-                <span>Social Channels</span>
+                <span>Direct Contact</span>
+              </div>
+
+              <div className="space-y-2.5 text-sm text-[#F5F3F0]">
+                <a
+                  href={`mailto:${siteConfig.contactEmail}`}
+                  className="flex w-fit items-center gap-2.5 transition-colors hover:text-[#ED1C24]"
+                >
+                  <Mail className="h-4 w-4 text-[#ED1C24]" aria-hidden="true" />
+                  <span>{siteConfig.contactEmail}</span>
+                </a>
+                <a
+                  href={siteConfig.contactPhoneHref}
+                  className="flex w-fit items-center gap-2.5 transition-colors hover:text-[#ED1C24]"
+                >
+                  <Phone className="h-4 w-4 text-[#ED1C24]" aria-hidden="true" />
+                  <span>{siteConfig.contactPhone}</span>
+                </a>
               </div>
 
               {verifiedSocials.length > 0 ? (
-                <div className="mt-3 flex flex-wrap gap-4">
+                <div className="flex flex-wrap gap-4 border-t border-white/10 pt-3">
                   {verifiedSocials.map(([platform, url]) =>
                     url ? (
                       <a
@@ -164,15 +181,8 @@ export default function ContactPage({
                   )}
                 </div>
               ) : (
-                <p className="mt-2 text-xs leading-relaxed text-[#888888]">
-                  Direct email:{" "}
-                  <a
-                    href={`mailto:${siteConfig.contactEmail}`}
-                    className="text-white underline underline-offset-4 hover:text-[#ED1C24]"
-                  >
-                    {siteConfig.contactEmail}
-                  </a>
-                  . Official social links will be linked here once verified
+                <p className="border-t border-white/10 pt-3 text-xs leading-relaxed text-[#888888]">
+                  Official social links will be linked here once verified
                   handles are added.
                 </p>
               )}

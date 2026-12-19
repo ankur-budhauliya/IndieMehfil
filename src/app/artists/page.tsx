@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { artistsService } from "@/services";
+import { SectionContainer } from "@/components/ui/SectionContainer";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { ArtistsDirectory } from "@/components/artists/ArtistsDirectory";
 import { SubmitActSection } from "@/components/sections/SubmitActSection";
 
 export const metadata: Metadata = {
-  title: "Independent Artists Roster",
+  title: "Artists — IndieMehfil",
   description:
-    "Explore the songwriters, post-rock quartets, neo-ghazal ensembles, and modular synthesists performing at IndieMehfil.",
+    "Meet the independent artists who bring every IndieMehfil gathering to life.",
 };
 
 export default async function ArtistsPage() {
@@ -15,23 +16,19 @@ export default async function ArtistsPage() {
 
   return (
     <>
-      <section className="bg-[#080808] py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Curated Roster"
-            title="Independent Artists"
-            description="Every artist on IndieMehfil brings original repertoire crafted for quiet, attentive rooms."
-            theme="dark"
-            className="mb-12"
-          />
+      <SectionContainer surface="midnight">
+        <SectionHeader
+          eyebrow="Meet the Artists"
+          title="The Voices Behind The Mehfils"
+          description="Meet the independent artists who bring every IndieMehfil gathering to life."
+          theme="dark"
+          className="mb-12"
+        />
 
-          <ArtistsDirectory initialArtists={res.items} />
-        </div>
-      </section>
+        <ArtistsDirectory initialArtists={res.items} />
+      </SectionContainer>
 
-      <div id="submit-act">
-        <SubmitActSection />
-      </div>
+      <SubmitActSection />
     </>
   );
 }

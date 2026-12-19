@@ -18,18 +18,18 @@ export default async function HomePage() {
     aboutContent,
     featuredEventsRes,
     travelContent,
-    featuredArtistsRes,
+    artistsRes,
     galleryItems,
   ] = await Promise.all([
     editorialService.getAboutContent(),
     eventsService.getFeaturedEvents(),
     travelService.getTravelProjectsContent(),
-    artistsService.getFeaturedArtists(),
+    artistsService.getArtists(),
     galleryService.getHomepageGalleryItems(),
   ]);
 
   const featuredEvents = featuredEventsRes.data;
-  const featuredArtists = featuredArtistsRes.data;
+  const allArtists = artistsRes.items;
 
   return (
     <>
@@ -42,13 +42,16 @@ export default async function HomePage() {
       </div>
 
       {/* 3. Upcoming Events (immediately after Our Story) */}
-      <FeaturedEventsSection events={featuredEvents} />
+      <FeaturedEventsSection
+        events={featuredEvents}
+        artists={allArtists}
+      />
 
       {/* 4. Travel Projects (immediately after Events) */}
       <TravelProjectsSection content={travelContent} />
 
       {/* 5. Featured Artists (immediately after Travel Projects) */}
-      <ArtistSection artists={featuredArtists} />
+      <ArtistSection artists={allArtists} />
 
       {/* 6. Gallery / Past Events */}
       <GallerySection items={galleryItems} />

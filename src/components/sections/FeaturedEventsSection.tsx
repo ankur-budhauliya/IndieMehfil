@@ -1,39 +1,53 @@
-import type { Event } from "@/types";
+import type { Artist, Event } from "@/types";
+import { SectionContainer } from "@/components/ui/SectionContainer";
 import { SectionHeader } from "@/components/common/SectionHeader";
-import {
-  MotionReveal,
-  MotionStagger,
-  MotionStaggerItem,
-} from "@/components/common/MotionReveal";
-import { EventCard } from "@/components/events/EventCard";
+import { MotionReveal } from "@/components/common/MotionReveal";
+import { FeaturedEventCard } from "@/components/events/FeaturedEventCard";
 
 interface FeaturedEventsSectionProps {
   events: Event[];
+  artists?: Artist[];
 }
 
-export function FeaturedEventsSection({ events }: FeaturedEventsSectionProps) {
-  return (
-    <section className="bg-[#080808] py-20 sm:py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <MotionReveal>
-          <SectionHeader
-            eyebrow="Upcoming Calendar"
-            title="Curated Rooms & Secret Stages"
-            description="Every IndieMehfil edition is strictly capacity-capped and acoustically tuned for deep listening."
-            actionHref="/events"
-            actionLabel="All Upcoming Mehfils"
-            theme="dark"
-          />
-        </MotionReveal>
+export function FeaturedEventsSection({
+  events,
+  artists = [],
+}: FeaturedEventsSectionProps) {
+  const nextEvent = events[0];
 
-        <MotionStagger className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {events.slice(0, 3).map((event, index) => (
-            <MotionStaggerItem key={event.id}>
-              <EventCard event={event} priority={index === 0} />
-            </MotionStaggerItem>
-          ))}
-        </MotionStagger>
+  return (
+    <SectionContainer
+      id="upcoming-events"
+      surface="midnight"
+      className="border-t border-white/12"
+      aria-labelledby="upcoming-events-heading"
+    >
+      <MotionReveal>
+        <SectionHeader
+          eyebrow="Next Mehfil"
+          title="Upcoming Musical Session"
+          description="IndieMehfil curates one intimate musical gathering each month."
+          actionHref="/events#past-mehfils"
+          actionLabel="Explore Past Mehfils"
+          theme="dark"
+        />
+      </MotionReveal>
+
+      <div className="mt-10">
+        {nextEvent ? (
+          <FeaturedEventCard event={nextEvent} artists={artists} />
+        ) : (
+          <div className="rounded-sm border border-white/12 bg-[#242424] p-10 text-center">
+            <p className="font-display text-3xl text-white uppercase">
+              Next Mehfil To Be Announced Soon
+            </p>
+            <p className="mt-2 text-sm text-[#888888]">
+              We gather once a month. Check back soon for our next confirmed
+              listening session.
+            </p>
+          </div>
+        )}
       </div>
-    </section>
+    </SectionContainer>
   );
 }

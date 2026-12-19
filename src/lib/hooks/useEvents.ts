@@ -22,7 +22,7 @@ export function useEvents(
     error: null,
   });
 
-  const { city, genre, search, featuredOnly } = filters;
+  const { search, featuredOnly } = filters;
 
   useEffect(() => {
     let cancelled = false;
@@ -31,8 +31,6 @@ export function useEvents(
       setState((prev) => ({ ...prev, isLoading: true, error: null }));
       try {
         const res = await eventsService.getEvents({
-          city,
-          genre,
           search,
           featuredOnly,
         });
@@ -62,7 +60,7 @@ export function useEvents(
     return () => {
       cancelled = true;
     };
-  }, [city, genre, search, featuredOnly]);
+  }, [search, featuredOnly]);
 
   return state;
 }

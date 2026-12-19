@@ -196,7 +196,7 @@ export function HeroSection({ videoSrc }: HeroSectionProps) {
         </button>
 
         <p className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-white/70 sm:block">
-          Mumbai · Delhi · Bengaluru · Jaipur · Pune
+          Intimate Musical Gatherings
         </p>
       </motion.div>
     </section>

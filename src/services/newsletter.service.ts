@@ -23,8 +23,8 @@ export const newsletterService = {
       data: {
         subscribed: true,
         email: payload.email,
-        preferredCity: payload.preferredCity,
-        message: "You are on the secret address & early-pass dispatch.",
+        message:
+          "Demonstration Preview: Newsletter signup validated on the frontend.",
       },
       timestamp: new Date().toISOString(),
       source: "mock",

@@ -1,12 +1,17 @@
-import { siteConfig } from "@/config/site";
+const MARQUEE_ITEMS = [
+  "INTIMATE MUSICAL GATHERINGS",
+  "INDEPENDENT ARTISTS",
+  "WHERE MUSIC FINDS ITS PEOPLE",
+  "AN INDEPENDENT MUSIC MOVEMENT",
+];
 
 export function MarqueeTicker() {
-  const items = [...siteConfig.marqueeItems, ...siteConfig.marqueeItems];
+  const items = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 
   return (
     <div
       className="relative overflow-hidden border-y border-white/10 bg-[#ED1C24] py-3 text-white select-none"
-      aria-label="Live listening room cities"
+      aria-label="IndieMehfil ethos ticker"
     >
       <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap">
         {items.map((item, idx) => (

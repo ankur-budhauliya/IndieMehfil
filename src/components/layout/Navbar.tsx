@@ -217,7 +217,12 @@ export function Navbar() {
               </BrandButton>
 
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#888888]">
-                <span>Mumbai · Delhi · Bengaluru · Jaipur</span>
+                <a
+                  href={`mailto:${siteConfig.contactEmail}`}
+                  className="hover:text-white"
+                >
+                  {siteConfig.contactEmail}
+                </a>
                 <span className="text-[#ED1C24]">An Independent Movement</span>
               </div>
             </div>

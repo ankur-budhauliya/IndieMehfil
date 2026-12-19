@@ -1,11 +1,4 @@
-export type CityCode =
-  | "all"
-  | "mumbai"
-  | "delhi"
-  | "bengaluru"
-  | "jaipur"
-  | "pune"
-  | "goa";
+export type CityCode = "all" | "delhi";
 
 export type MusicGenre =
   | "all"
@@ -16,7 +9,7 @@ export type MusicGenre =
   | "neo-ghazal"
   | "acoustic";
 
-export type SortOrder = "date-asc" | "date-desc" | "price-asc" | "price-desc";
+export type SortOrder = "date-asc" | "date-desc";
 
 export interface ApiResponse<T> {
   data: T;

@@ -1,47 +1,7 @@
 import { z } from "zod";
 
-export const bookingSchema = z.object({
-  tierId: z.string().min(1, "Please select a ticket tier."),
-  quantity: z
-    .number()
-    .int()
-    .min(1, "Select at least 1 pass.")
-    .max(6, "Maximum 6 passes per reservation."),
-  attendeeName: z
-    .string()
-    .trim()
-    .min(2, "Please enter your full name.")
-    .max(80, "Name must be under 80 characters."),
-  attendeeEmail: z
-    .string()
-    .trim()
-    .email("Enter a valid email for your e-pass."),
-  attendeePhone: z
-    .string()
-    .trim()
-    .regex(
-      /^[+]?[\d\s-]{10,15}$/,
-      "Enter a valid 10-15 digit phone number for venue dispatch."
-    ),
-  specialNotes: z
-    .string()
-    .max(240, "Notes must be under 240 characters.")
-    .optional(),
-});
-
-export type BookingFormValues = z.infer<typeof bookingSchema>;
-
 export const newsletterSchema = z.object({
   email: z.string().trim().email("Enter a valid email address."),
-  preferredCity: z.enum([
-    "all",
-    "mumbai",
-    "delhi",
-    "bengaluru",
-    "jaipur",
-    "pune",
-    "goa",
-  ]),
 });
 
 export type NewsletterFormValues = z.infer<typeof newsletterSchema>;
@@ -52,19 +12,13 @@ export const artistSubmissionSchema = z.object({
     .trim()
     .min(2, "Artist or collective name is required.")
     .max(80, "Keep the name under 80 characters."),
-  contactEmail: z
+  contactEmail: z.string().trim().email("Provide a valid contact email."),
+  city: z
     .string()
     .trim()
-    .email("Provide a valid contact email."),
-  city: z.enum(["mumbai", "delhi", "bengaluru", "jaipur", "pune", "goa"]),
-  genre: z.enum([
-    "indie-folk",
-    "synth-pop",
-    "post-rock",
-    "electronic",
-    "neo-ghazal",
-    "acoustic",
-  ]),
+    .min(2, "Enter your city.")
+    .max(60, "Keep the city under 60 characters."),
+  genre: z.string().trim().min(2, "Select or enter your primary sound."),
   demoUrl: z
     .string()
     .trim()
@@ -92,10 +46,7 @@ export const contactSchema = z.object({
     .trim()
     .min(2, "Please enter your name (at least 2 characters).")
     .max(80, "Name must be under 80 characters."),
-  email: z
-    .string()
-    .trim()
-    .email("Please enter a valid email address."),
+  email: z.string().trim().email("Please enter a valid email address."),
   subject: z.enum([
     "general",
     "artist-collaboration",

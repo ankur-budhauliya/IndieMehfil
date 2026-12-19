@@ -49,10 +49,10 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "IndieMehfil",
-    "independent music India",
+    "independent music",
+    "intimate musical sessions",
     "live acoustic sessions",
-    "listening rooms Mumbai Delhi Bengaluru",
-    "indie concerts India",
+    "independent artists",
   ],
   openGraph: {
     type: "website",

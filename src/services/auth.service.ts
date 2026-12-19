@@ -34,10 +34,9 @@ export const authService = {
     const mockSession: AuthSessionResponse = {
       user: {
         id: "usr-demo-01",
-        fullName: "Aarav Kapoor",
+        fullName: "Demo Listener",
         email: payload.email,
         role: "LISTENER",
-        preferredCity: "mumbai",
       },
       tokens: {
         accessToken: "mock.jwt.token.indiemehfil",
@@ -65,7 +64,7 @@ export const authService = {
         fullName: payload.fullName,
         email: payload.email,
         role: "LISTENER",
-        preferredCity: payload.preferredCity ?? "mumbai",
+        preferredCity: payload.preferredCity,
       },
       tokens: {
         accessToken: "mock.jwt.token.indiemehfil",

@@ -1,28 +1,18 @@
-import type { CityCode, MusicGenre } from "@/types";
-
 export const siteConfig = {
   name: "IndieMehfil",
-  tagline: "Intimate Stages. Independent Sound.",
+  tagline: "Where Music Finds Its People.",
   description:
-    "A curated live-music collective and ticketing platform connecting independent Indian musicians with listening rooms, rooftops, and underground stages.",
-  contactEmail: "curator@indiemehfil.in",
-  cities: [
-    { code: "all" as CityCode, label: "All Cities" },
-    { code: "mumbai" as CityCode, label: "Mumbai" },
-    { code: "delhi" as CityCode, label: "New Delhi" },
-    { code: "bengaluru" as CityCode, label: "Bengaluru" },
-    { code: "jaipur" as CityCode, label: "Jaipur" },
-    { code: "pune" as CityCode, label: "Pune" },
-    { code: "goa" as CityCode, label: "Goa" },
-  ],
+    "An independent music platform organizing intimate live musical sessions, artist performances, and musical gatherings.",
+  contactEmail: "info@indiemehfil.com",
+  contactPhone: "+91 7009755135",
+  contactPhoneHref: "tel:+917009755135",
   genres: [
-    { code: "all" as MusicGenre, label: "All Sounds" },
-    { code: "indie-folk" as MusicGenre, label: "Indie Folk" },
-    { code: "synth-pop" as MusicGenre, label: "Urdu Synth-Pop" },
-    { code: "post-rock" as MusicGenre, label: "Post-Rock" },
-    { code: "electronic" as MusicGenre, label: "Live Electronic" },
-    { code: "neo-ghazal" as MusicGenre, label: "Neo-Ghazal" },
-    { code: "acoustic" as MusicGenre, label: "Acoustic" },
+    { code: "indie-folk", label: "Indie Folk" },
+    { code: "acoustic", label: "Acoustic" },
+    { code: "singer-songwriter", label: "Singer-Songwriter" },
+    { code: "neo-ghazal", label: "Neo-Ghazal" },
+    { code: "post-rock", label: "Post-Rock" },
+    { code: "electronic", label: "Electronic" },
   ],
   navLinks: [
     { href: "/", label: "Home" },
@@ -37,12 +27,4 @@ export const siteConfig = {
     youtube?: string;
     spotify?: string;
   },
-  marqueeItems: [
-    "MUMBAI // WAREHOUSE LISTENING ROOM",
-    "NEW DELHI // HERITAGE HAVELI SESSIONS",
-    "BENGALURU // ANALOG MODULAR NIGHTS",
-    "JAIPUR // TWILIGHT ROOFTOP ACOUSTIC",
-    "PUNE // MILL LOFT POST-ROCK",
-    "GOA // VINYL SUNSET RESIDENCY",
-  ],
 };

@@ -1,72 +1,47 @@
-import type { CityCode, MusicGenre } from "./common";
+export type EventStatus = "upcoming" | "past";
 
-export type EventStatus = "upcoming" | "selling-fast" | "sold-out" | "past";
-
-export interface Venue {
-  id: string;
+export interface EventVenue {
   name: string;
-  neighborhood: string;
-  city: Exclude<CityCode, "all">;
-  cityLabel: string;
-  address: string;
-  capacity: number;
-  acousticProfile: string;
-  coordinates?: {
-    lat: number;
-    lng: number;
-  };
+  city: string;
+  fullLabel: string;
 }
 
-export interface TicketTier {
-  id: string;
-  name: string;
-  description: string;
-  priceInr: number;
-  availableSeats: number;
-  maxPerOrder: number;
-  perks: string[];
-}
-
-export interface EventScheduleItem {
-  time: string;
-  title: string;
-  artistName?: string;
-  notes?: string;
+export interface EventTicketing {
+  partnerName: string;
+  bookingUrl: string;
 }
 
 export interface Event {
   id: string;
   slug: string;
   title: string;
-  subtitle: string;
-  edition: string;
-  genre: Exclude<MusicGenre, "all">;
-  genreLabel: string;
-  city: Exclude<CityCode, "all">;
-  cityLabel: string;
+  presentedBy: string;
+  featuring: string[];
+  artistSlugs: string[];
   dateIso: string;
-  doorsOpen: string;
-  endTime: string;
+  dateLabel: string;
+  timeLabel: string;
+  venue: EventVenue;
+  ticketing: EventTicketing;
+  posterImage: string;
+  posterAlt: string;
+  posterWidth: number;
+  posterHeight: number;
   status: EventStatus;
   featured: boolean;
-  coverImage: string;
-  coverAlt: string;
-  venue: Venue;
-  artistSlugs: string[];
-  headlinerNames: string[];
-  startingPriceInr: number;
-  totalCapacity: number;
-  seatsRemaining: number;
-  soundTags: string[];
-  description: string;
-  curatorsNote: string;
-  ticketTiers: TicketTier[];
-  schedule: EventScheduleItem[];
+}
+
+export interface PastEventPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  orientation: "portrait" | "landscape";
+  objectPosition?: string;
 }
 
 export interface EventFilterParams {
-  city?: CityCode;
-  genre?: MusicGenre;
   search?: string;
   featuredOnly?: boolean;
   page?: number;

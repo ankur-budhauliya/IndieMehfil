@@ -50,18 +50,14 @@ export function ArtistSubmissionDialog({
     defaultValues: {
       artistName: "",
       contactEmail: "",
-      city: "mumbai",
-      genre: "indie-folk",
+      city: "",
+      genre: "acoustic",
       demoUrl: "",
       pitch: "",
     },
   });
 
-  const watchedCity = useWatch({ control: form.control, name: "city" });
   const watchedGenre = useWatch({ control: form.control, name: "genre" });
-
-  const cities = siteConfig.cities.filter((c) => c.code !== "all");
-  const genres = siteConfig.genres.filter((g) => g.code !== "all");
 
   async function onSubmit(values: ArtistSubmissionFormValues) {
     setApiError(null);
@@ -92,7 +88,7 @@ export function ArtistSubmissionDialog({
           <button
             type="button"
             className={cn(
-              "inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-[#ED1C24] px-7 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#d1171e]",
+              "inline-flex h-12 items-center justify-center gap-2.5 rounded-sm bg-[#ED1C24] px-7 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#FF454B]",
               className
             )}
           />
@@ -106,15 +102,15 @@ export function ArtistSubmissionDialog({
         {submission ? (
           <div className="space-y-5 py-2">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ED1C24]/15 text-[#ED1C24]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[#ED1C24]/15 text-[#ED1C24]">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#ED1C24]">
                   {submission.submissionId}
                 </p>
-                <h3 className="mt-1 font-display text-2xl font-extrabold text-white">
-                  Demo Received
+                <h3 className="mt-1 font-display text-2xl text-white uppercase">
+                  Demo Preview Ready
                 </h3>
                 <p className="mt-1 text-sm text-[#A8A4A0]">
                   {submission.message}
@@ -124,7 +120,7 @@ export function ArtistSubmissionDialog({
             <button
               type="button"
               onClick={() => handleOpenChange(false)}
-              className="w-full rounded-full bg-white py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#080808]"
+              className="w-full rounded-sm bg-white py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#080808]"
             >
               Close
             </button>
@@ -133,14 +129,14 @@ export function ArtistSubmissionDialog({
           <>
             <DialogHeader>
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#ED1C24]">
-                Artist Curatorial Panel
+                Artist Submission
               </span>
-              <DialogTitle className="font-display text-2xl font-extrabold text-white">
+              <DialogTitle className="font-display text-2xl text-white uppercase">
                 Pitch a Mehfil Set
               </DialogTitle>
               <DialogDescription className="text-sm text-[#A8A4A0]">
-                Send an unedited live rehearsal video or audio link. Artists
-                retain 85% of net door revenue.
+                Share a live rehearsal or performance link for upcoming
+                IndieMehfil gatherings.
               </DialogDescription>
             </DialogHeader>
 
@@ -156,12 +152,12 @@ export function ArtistSubmissionDialog({
                   </Label>
                   <Input
                     id="artistName"
-                    placeholder="Sana & The Wires"
+                    placeholder="Artist name"
                     className="border-white/15 bg-[#242424] text-white"
                     {...form.register("artistName")}
                   />
                   {form.formState.errors.artistName ? (
-                    <p className="text-xs text-[#ED1C24]">
+                    <p className="text-xs text-[#FF454B]">
                       {form.formState.errors.artistName.message}
                     </p>
                   ) : null}
@@ -174,41 +170,32 @@ export function ArtistSubmissionDialog({
                   <Input
                     id="contactEmail"
                     type="email"
-                    placeholder="band@domain.com"
+                    placeholder="you@domain.com"
                     className="border-white/15 bg-[#242424] text-white"
                     {...form.register("contactEmail")}
                   />
                   {form.formState.errors.contactEmail ? (
-                    <p className="text-xs text-[#ED1C24]">
+                    <p className="text-xs text-[#FF454B]">
                       {form.formState.errors.contactEmail.message}
                     </p>
                   ) : null}
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-[#F5F3F0]">Home City</Label>
-                  <Select
-                    value={watchedCity}
-                    onValueChange={(value) => {
-                      if (value) {
-                        form.setValue(
-                          "city",
-                          value as ArtistSubmissionFormValues["city"]
-                        );
-                      }
-                    }}
-                  >
-                    <SelectTrigger className="w-full border-white/15 bg-[#242424] text-white">
-                      <SelectValue placeholder="City" />
-                    </SelectTrigger>
-                    <SelectContent className="border-white/15 bg-[#181818] text-white">
-                      {cities.map((c) => (
-                        <SelectItem key={c.code} value={c.code}>
-                          {c.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <Label htmlFor="artistCity" className="text-xs text-[#F5F3F0]">
+                    City
+                  </Label>
+                  <Input
+                    id="artistCity"
+                    placeholder="Your city"
+                    className="border-white/15 bg-[#242424] text-white"
+                    {...form.register("city")}
+                  />
+                  {form.formState.errors.city ? (
+                    <p className="text-xs text-[#FF454B]">
+                      {form.formState.errors.city.message}
+                    </p>
+                  ) : null}
                 </div>
 
                 <div className="space-y-1.5">
@@ -217,10 +204,7 @@ export function ArtistSubmissionDialog({
                     value={watchedGenre}
                     onValueChange={(value) => {
                       if (value) {
-                        form.setValue(
-                          "genre",
-                          value as ArtistSubmissionFormValues["genre"]
-                        );
+                        form.setValue("genre", value);
                       }
                     }}
                   >
@@ -228,7 +212,7 @@ export function ArtistSubmissionDialog({
                       <SelectValue placeholder="Sound" />
                     </SelectTrigger>
                     <SelectContent className="border-white/15 bg-[#181818] text-white">
-                      {genres.map((g) => (
+                      {siteConfig.genres.map((g) => (
                         <SelectItem key={g.code} value={g.code}>
                           {g.label}
                         </SelectItem>
@@ -245,12 +229,12 @@ export function ArtistSubmissionDialog({
                 <Input
                   id="demoUrl"
                   type="url"
-                  placeholder="https://youtube.com/watch?v=..."
+                  placeholder="https://..."
                   className="border-white/15 bg-[#242424] text-white"
                   {...form.register("demoUrl")}
                 />
                 {form.formState.errors.demoUrl ? (
-                  <p className="text-xs text-[#ED1C24]">
+                  <p className="text-xs text-[#FF454B]">
                     {form.formState.errors.demoUrl.message}
                   </p>
                 ) : null}
@@ -258,32 +242,32 @@ export function ArtistSubmissionDialog({
 
               <div className="space-y-1.5">
                 <Label htmlFor="pitch" className="text-xs text-[#F5F3F0]">
-                  Live Instrumentation & Room Fit
+                  Live Setup &amp; Notes
                 </Label>
                 <Textarea
                   id="pitch"
                   rows={3}
-                  placeholder="Describe your acoustic/electronic rig and ideal listening room format..."
+                  placeholder="Tell us about your live setup and music..."
                   className="border-white/15 bg-[#242424] text-white"
                   {...form.register("pitch")}
                 />
                 {form.formState.errors.pitch ? (
-                  <p className="text-xs text-[#ED1C24]">
+                  <p className="text-xs text-[#FF454B]">
                     {form.formState.errors.pitch.message}
                   </p>
                 ) : null}
               </div>
 
               {apiError ? (
-                <p className="text-xs text-[#ED1C24]">{apiError}</p>
+                <p className="text-xs text-[#FF454B]">{apiError}</p>
               ) : null}
 
               <button
                 type="submit"
                 disabled={form.formState.isSubmitting}
-                className="w-full rounded-full bg-[#ED1C24] py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#d1171e] disabled:opacity-50"
+                className="w-full rounded-sm bg-[#ED1C24] py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#FF454B] disabled:opacity-50"
               >
-                {form.formState.isSubmitting ? "Submitting..." : "Send to Panel"}
+                {form.formState.isSubmitting ? "Submitting..." : "Submit Demo"}
               </button>
             </form>
           </>
