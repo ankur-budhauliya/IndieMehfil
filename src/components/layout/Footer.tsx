@@ -97,7 +97,7 @@ export function Footer() {
               <ul className="space-y-2.5 text-sm text-[#A8A4A0]">
                 <li>
                   <Link
-                    href="/artists#submit-act"
+                    href="/artists#collaborate"
                     className="transition-colors hover:text-white"
                   >
                     Submit Your Act
@@ -128,7 +128,7 @@ export function Footer() {
               Updates Dispatch
             </h3>
             <p className="text-sm text-[#A8A4A0]">
-              Hear first when our next monthly mehfil session is announced.
+              Hear first when our next mehfil session is announced.
             </p>
 
             {submittedMessage ? (

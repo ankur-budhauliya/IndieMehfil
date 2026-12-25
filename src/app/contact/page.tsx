@@ -2,15 +2,17 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ExternalLink, Handshake, Mail, MapPin, Mic2, Phone, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { buildPageMetadata } from "@/lib/seo";
 import { CONTACT_SUBJECTS, type ContactFormValues } from "@/lib/validators";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { ContactForm } from "@/components/contact/ContactForm";
 
-export const metadata: Metadata = {
-  title: "Contact Us — Collaborations, Venues & Enquiries",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Us — Live Music Collaborations & Enquiries",
   description:
-    "Connect with IndieMehfil for general enquiries, artist collaborations, venue partnerships, brand sponsorships, and travel projects.",
-};
+    "Connect with IndieMehfil at info@indiemehfil.com or +91 7009755135 for live music performances, independent artist collaborations, venue partnerships, and travel projects.",
+  path: "/contact",
+});
 
 const ENQUIRY_CHANNELS = [
   {

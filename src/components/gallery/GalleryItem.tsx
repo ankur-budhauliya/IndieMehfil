@@ -10,6 +10,7 @@ interface GalleryItemProps {
   item: GalleryItemType;
   onOpen: (item: GalleryItemType) => void;
   mosaicMode?: boolean;
+  masonryMode?: boolean;
   index?: number;
 }
 
@@ -29,24 +30,31 @@ export function GalleryItem({
   item,
   onOpen,
   mosaicMode = false,
+  masonryMode = false,
   index = 0,
 }: GalleryItemProps) {
   const prefersReducedMotion = useReducedMotion();
-  const spanClass = mosaicMode
-    ? mosaicSpanClasses[item.span ?? "standard"]
-    : item.image.orientation === "portrait"
-      ? "aspect-[3/4]"
-      : "aspect-[4/3]";
+  const isPortrait = item.image.orientation === "portrait";
+  const spanClass = masonryMode
+    ? cn(
+        "break-inside-avoid",
+        isPortrait ? "aspect-[3/4]" : "aspect-[3/2]"
+      )
+    : mosaicMode
+      ? mosaicSpanClasses[item.span ?? "standard"]
+      : isPortrait
+        ? "aspect-[3/4]"
+        : "aspect-[4/3]";
 
   return (
     <motion.div
-      layout={!prefersReducedMotion}
+      layout={!prefersReducedMotion && !masonryMode}
       initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
       transition={{
         duration: 0.35,
-        delay: prefersReducedMotion ? 0 : Math.min(index * 0.04, 0.2),
+        delay: prefersReducedMotion ? 0 : Math.min(index * 0.03, 0.24),
         ease: [0.22, 1, 0.36, 1],
       }}
       className={cn(
@@ -58,16 +66,18 @@ export function GalleryItem({
         type="button"
         onClick={() => onOpen(item)}
         aria-label={`Open photograph: ${item.momentLabel} — ${item.caption}`}
-        className="relative block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED1C24] focus-visible:ring-inset"
+        className="relative block h-full w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED1C24] focus-visible:ring-inset"
       >
         <Image
           src={item.image.src}
           alt={item.image.alt}
           fill
           sizes={
-            mosaicMode && (item.span === "dominant" || item.span === "wide")
-              ? "(max-width: 1024px) 100vw, 50vw"
-              : "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            masonryMode
+              ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              : mosaicMode && (item.span === "dominant" || item.span === "wide")
+                ? "(max-width: 1024px) 100vw, 50vw"
+                : "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           }
           style={{ objectPosition: item.image.objectPosition ?? "50% 45%" }}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -75,7 +85,7 @@ export function GalleryItem({
 
         {/* Subtle gradient overlay */}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-[#080808]/20 to-transparent opacity-75 transition-opacity duration-300 group-hover:opacity-95"
+          className="absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-[#080808]/18 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-95"
           aria-hidden="true"
         />
 

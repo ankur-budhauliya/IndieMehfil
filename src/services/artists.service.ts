@@ -18,7 +18,13 @@ function filterArtists(filters: ArtistFilterParams = {}): Artist[] {
   return ARTISTS.filter((artist) => {
     if (filters.featuredOnly && !artist.featured) return false;
     if (query) {
-      const searchable = [artist.name, artist.verifiedRoleLabel]
+      const searchable = [
+        artist.name,
+        artist.verifiedRoleLabel,
+        ...(artist.bio ?? []),
+        artist.bioHighlight?.content,
+      ]
+        .filter(Boolean)
         .join(" ")
         .toLowerCase();
 

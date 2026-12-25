@@ -84,13 +84,13 @@ export const ABOUT_CONTENT: AboutContent = {
   ],
   gallery: [
     {
-      id: "gal-crowd",
-      src: "/images/DAR00144.JPG",
-      alt: "Acoustic guitarist and IndieMehfil audience celebrating together indoors after a live set",
-      caption: "Artists and listeners sharing the room after the final song",
-      tag: "Musical Gathering",
+      id: "gal-founder",
+      src: "/images/sukh.jpg",
+      alt: "Sukh, founder of IndieMehfil, seated at a microphone before a lit brick archway beside the illuminated IndieMehfil stage box and an acoustic guitar",
+      caption: "Sukh, founder of IndieMehfil — creating rooms where music finds its people",
+      tag: "Meet The Founder",
       aspect: "wide",
-      objectPosition: "50% 45%",
+      objectPosition: "50% 42%",
     },
     {
       id: "gal-candid",

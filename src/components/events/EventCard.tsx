@@ -18,6 +18,8 @@ export function EventCard({
   priority = false,
   className,
 }: EventCardProps) {
+  const isPast = event.status === "past";
+
   return (
     <motion.article
       whileHover={{ y: -4 }}
@@ -46,8 +48,15 @@ export function EventCard({
         <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="bg-[#ED1C24] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
-                Next Mehfil
+              <span
+                className={cn(
+                  "px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em]",
+                  isPast
+                    ? "border border-white/20 bg-white/8 text-[#F5F3F0]"
+                    : "bg-[#ED1C24] text-white"
+                )}
+              >
+                {isPast ? "Event Concluded" : "Next Mehfil"}
               </span>
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#F5F3F0]/80">
                 {event.presentedBy}

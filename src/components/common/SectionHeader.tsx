@@ -10,6 +10,7 @@ interface SectionHeaderProps {
   actionHref?: string;
   actionLabel?: string;
   theme?: "dark" | "light";
+  as?: "h1" | "h2";
   className?: string;
 }
 
@@ -21,6 +22,7 @@ export function SectionHeader({
   actionHref,
   actionLabel,
   theme = "dark",
+  as: HeadingTag = "h2",
   className,
 }: SectionHeaderProps) {
   const isLight = theme === "light";
@@ -48,7 +50,7 @@ export function SectionHeader({
           </span>
         </div>
 
-        <h2
+        <HeadingTag
           className={cn(
             "heading-section",
             isLight ? "text-[#080808]" : "text-white"
@@ -60,7 +62,7 @@ export function SectionHeader({
               {editorialAccent}
             </span>
           ) : null}
-        </h2>
+        </HeadingTag>
 
         {description ? (
           <p

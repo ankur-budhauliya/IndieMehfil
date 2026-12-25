@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Globe } from "lucide-react";
 import { artistsService, eventsService } from "@/services";
+import { buildPageMetadata, buildPersonSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { EventCard } from "@/components/events/EventCard";
 import { cn } from "@/lib/utils";
 
@@ -23,21 +25,23 @@ export async function generateMetadata({
   const artist = res.data;
 
   if (!artist) {
-    return { title: "Artist Not Found" };
+    return {
+      title: "Artist Not Found",
+      robots: { index: false, follow: false },
+    };
   }
 
-  const roleDescription =
-    artist.verifiedRoleLabel ?? `${artist.name} — IndieMehfil Artist`;
+  const roleDescription = artist.verifiedRoleLabel
+    ? `${artist.name} — ${artist.verifiedRoleLabel} at IndieMehfil.`
+    : `${artist.name} — Independent musician associated with IndieMehfil live music concerts and gatherings.`;
 
-  return {
-    title: `${artist.name} — IndieMehfil Artist`,
+  return buildPageMetadata({
+    title: `${artist.name} — Independent Artist`,
     description: roleDescription,
-    openGraph: {
-      title: artist.name,
-      description: roleDescription,
-      images: [artist.image.src],
-    },
-  };
+    path: `/artists/${artist.slug}`,
+    image: artist.image.src,
+    imageAlt: artist.image.alt,
+  });
 }
 
 async function ArtistDetailContent({
@@ -60,6 +64,7 @@ async function ArtistDetailContent({
 
   return (
     <article className="bg-[#080808] py-12 sm:py-16">
+      <JsonLd data={buildPersonSchema(artist)} />
       <div className="container-editorial">
         <Link
           href="/artists"
@@ -99,9 +104,45 @@ async function ArtistDetailContent({
             </span>
             <h1 className="text-section-heading text-white">{artist.name}</h1>
             {artist.verifiedRoleLabel ? (
-              <p className="text-base leading-relaxed text-[#F5F3F0]/80 sm:text-lg">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#ED1C24]">
                 {artist.verifiedRoleLabel}
               </p>
+            ) : null}
+
+            {artist.bio?.length || artist.bioHighlight || artist.socials.website ? (
+              <div className="space-y-4 pt-1 text-base leading-relaxed text-[#F5F3F0]/85 sm:text-lg">
+                {artist.bio?.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+
+                {artist.bioHighlight ? (
+                  <div className="border-l-2 border-[#ED1C24] pl-4">
+                    <p className="mb-1 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#ED1C24]">
+                      {artist.bioHighlight.label}
+                    </p>
+                    <p className="text-base leading-relaxed text-[#F5F3F0]/90">
+                      {artist.bioHighlight.content}
+                    </p>
+                  </div>
+                ) : null}
+
+                {artist.socials.website ? (
+                  <div className="pt-2">
+                    <a
+                      href={artist.socials.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.06em] text-[#ED1C24] transition-colors hover:text-[#FF454B]"
+                    >
+                      <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>
+                        {artist.socials.website.replace(/^https?:\/\//, "")}
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  </div>
+                ) : null}
+              </div>
             ) : null}
           </div>
         </div>

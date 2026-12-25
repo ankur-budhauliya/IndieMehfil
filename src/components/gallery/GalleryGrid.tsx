@@ -8,12 +8,14 @@ import { cn } from "@/lib/utils";
 interface GalleryGridProps {
   items: GalleryItemType[];
   mosaicMode: boolean;
+  masonryMode?: boolean;
   onSelectItem: (item: GalleryItemType) => void;
 }
 
 export function GalleryGrid({
   items,
   mosaicMode,
+  masonryMode = false,
   onSelectItem,
 }: GalleryGridProps) {
   if (items.length === 0) {
@@ -29,9 +31,11 @@ export function GalleryGrid({
   return (
     <div
       className={cn(
-        mosaicMode
-          ? "grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12 lg:auto-rows-[220px]"
-          : "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        masonryMode
+          ? "columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3"
+          : mosaicMode
+            ? "grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12 lg:auto-rows-[220px]"
+            : "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
       )}
     >
       <AnimatePresence mode="popLayout">
@@ -41,6 +45,7 @@ export function GalleryGrid({
             item={item}
             index={idx}
             mosaicMode={mosaicMode}
+            masonryMode={masonryMode}
             onOpen={onSelectItem}
           />
         ))}

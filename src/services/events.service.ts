@@ -1,6 +1,7 @@
 import { envConfig } from "@/config/env";
 import {
   ALL_EVENTS,
+  PAST_EVENTS,
   PAST_EVENT_ARCHIVE,
   UPCOMING_EVENTS,
 } from "@/data/events";
@@ -79,6 +80,16 @@ export const eventsService = {
       timestamp: MOCK_SNAPSHOT_TIMESTAMP,
       source: "mock",
     };
+  },
+
+  async getPastEvents(): Promise<Event[]> {
+    if (!envConfig.useMockData) {
+      return httpClient.get<Event[]>("/events/past");
+    }
+
+    return [...PAST_EVENTS].sort(
+      (a, b) => new Date(b.dateIso).getTime() - new Date(a.dateIso).getTime()
+    );
   },
 
   async getPastEventArchive(): Promise<PastEventPhoto[]> {

@@ -16,6 +16,7 @@ export interface SocialLinks {
   spotify?: string;
   bandcamp?: string;
   youtube?: string;
+  website?: string;
 }
 
 export type ArtistSocialLinks = SocialLinks;
@@ -27,6 +28,11 @@ export interface Artist {
   featured: boolean;
   image: ArtistImage;
   verifiedRoleLabel?: string;
+  bio?: string[];
+  bioHighlight?: {
+    label: string;
+    content: string;
+  };
   upcomingEventSlugs: string[];
   socials: SocialLinks;
 }

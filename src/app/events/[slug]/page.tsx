@@ -12,6 +12,8 @@ import {
   Ticket,
 } from "lucide-react";
 import { artistsService, eventsService } from "@/services";
+import { buildMusicEventSchema, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateStaticParams() {
   const slugs = await eventsService.getAllEventSlugs();
@@ -28,18 +30,27 @@ export async function generateMetadata({
   const event = res.data;
 
   if (!event) {
-    return { title: "Mehfil Not Found" };
+    return {
+      title: "Mehfil Not Found",
+      robots: { index: false, follow: false },
+    };
   }
 
-  return {
+  const isPast = event.status === "past";
+
+  return buildPageMetadata({
     title: `${event.title} — ${event.dateLabel}`,
-    description: `${event.presentedBy} featuring ${event.featuring.join(" and ")} at ${event.venue.fullLabel}.`,
-    openGraph: {
-      title: event.title,
-      description: `${event.dateLabel} · ${event.timeLabel} · ${event.venue.fullLabel}`,
-      images: [event.posterImage],
-    },
-  };
+    description: isPast
+      ? `${event.presentedBy} presented ${event.title} featuring ${event.featuring.join(
+          " and "
+        )} on ${event.dateLabel} (${event.timeLabel}) at ${event.venue.fullLabel}. This event has concluded.`
+      : `${event.presentedBy} presents ${event.title} featuring ${event.featuring.join(
+          " and "
+        )} on ${event.dateLabel} (${event.timeLabel}) at ${event.venue.fullLabel}. Book tickets for this intimate live music concert.`,
+    path: `/events/${event.slug}`,
+    image: event.posterImage,
+    imageAlt: event.posterAlt,
+  });
 }
 
 async function EventDetailContent({
@@ -55,12 +66,14 @@ async function EventDetailContent({
     notFound();
   }
 
+  const isPast = event.status === "past";
   const performingArtists = await artistsService.getArtistsBySlugs(
     event.artistSlugs
   );
 
   return (
     <article className="bg-[#080808] py-12 sm:py-16">
+      <JsonLd data={buildMusicEventSchema(event)} />
       <div className="container-editorial">
         <Link
           href="/events"
@@ -90,8 +103,14 @@ async function EventDetailContent({
           <div className="space-y-8 lg:col-span-7">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="bg-[#ED1C24] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
-                  Next Mehfil
+                <span
+                  className={
+                    isPast
+                      ? "inline-flex items-center gap-2 rounded-sm border border-white/20 bg-white/8 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F5F3F0]"
+                      : "bg-[#ED1C24] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white"
+                  }
+                >
+                  {isPast ? "Event Concluded" : "Next Mehfil"}
                 </span>
                 <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#F5F3F0]/80">
                   {event.presentedBy}
@@ -178,7 +197,7 @@ async function EventDetailContent({
                     </div>
                     <div className="min-w-0">
                       <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#ED1C24]">
-                        Performing Live
+                        {isPast ? "Featured Artist" : "Performing Live"}
                       </span>
                       <span className="block truncate font-display text-2xl text-white uppercase group-hover:text-[#FF454B]">
                         {artist.name}
@@ -190,20 +209,37 @@ async function EventDetailContent({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-6">
-              <a
-                href={event.ticketing.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-sm bg-[#ED1C24] px-7 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#FF454B]"
-              >
-                <Ticket className="h-4 w-4" aria-hidden="true" />
-                <span>Book Your Tickets</span>
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+              {isPast ? (
+                <>
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#888888]">
+                    This event has concluded. Thank you to everyone who joined us.
+                  </p>
+                  <Link
+                    href="/events"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-sm border border-white/25 px-6 font-mono text-xs uppercase tracking-[0.14em] text-white transition-colors hover:border-[#ED1C24] hover:bg-[#ED1C24]"
+                  >
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    <span>All Events</span>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <a
+                    href={event.ticketing.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center justify-center gap-2.5 rounded-sm bg-[#ED1C24] px-7 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#FF454B]"
+                  >
+                    <Ticket className="h-4 w-4" aria-hidden="true" />
+                    <span>Book Your Tickets</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
 
-              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#888888]">
-                Official Ticketing Partner: {event.ticketing.partnerName}
-              </span>
+                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#888888]">
+                    Official Ticketing Partner: {event.ticketing.partnerName}
+                  </span>
+                </>
+              )}
             </div>
           </div>
         </div>

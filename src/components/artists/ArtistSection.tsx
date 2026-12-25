@@ -57,10 +57,10 @@ export function ArtistSection({ artists }: ArtistSectionProps) {
         </div>
       </MotionReveal>
 
-      {/* Editorial Multi-Column Roster Grid */}
-      <div className="mt-10 grid grid-cols-2 gap-3.5 sm:gap-6 lg:grid-cols-3">
+      {/* Balanced 4-Column Roster Grid */}
+      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {artists.map((artist) => (
-          <ArtistCard key={artist.id} artist={artist} />
+          <ArtistCard key={artist.id} artist={artist} showBio />
         ))}
       </div>
 

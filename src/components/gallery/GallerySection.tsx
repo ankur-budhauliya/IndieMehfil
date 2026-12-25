@@ -18,12 +18,16 @@ interface GallerySectionProps {
   items: GalleryItem[];
   showViewAll?: boolean;
   enableMosaic?: boolean;
+  enableMasonry?: boolean;
+  headingAs?: "h1" | "h2";
 }
 
 export function GallerySection({
   items,
   showViewAll = true,
   enableMosaic = true,
+  enableMasonry = false,
+  headingAs: HeadingTag = "h2",
 }: GallerySectionProps) {
   const [activeCategory, setActiveCategory] =
     React.useState<GalleryCategory>("ALL MOMENTS");
@@ -81,13 +85,13 @@ export function GallerySection({
               </span>
             </div>
 
-            <h2
+            <HeadingTag
               id="gallery-section-heading"
               className="heading-section text-white"
             >
               Every Mehfil{" "}
               <span className="text-[#ED1C24]">Has a Story.</span>
-            </h2>
+            </HeadingTag>
 
             <p className="max-w-xl text-base leading-relaxed text-[#F5F3F0]/80 sm:text-lg">
               Some moments deserve more than a memory. A glimpse into the music,
@@ -116,6 +120,7 @@ export function GallerySection({
         <GalleryGrid
           items={filteredItems}
           mosaicMode={useMosaicMode}
+          masonryMode={enableMasonry}
           onSelectItem={handleOpenItem}
         />
       </div>

@@ -2,15 +2,16 @@ import type { GalleryItem } from "@/types";
 
 /**
  * Centralized IndieMehfil photography gallery dataset.
- * Uses only original IndieMehfil photographs with factual descriptions—no fabricated dates,
- * event titles, or artist identities.
+ * Uses only original, non-duplicate IndieMehfil photographs (no event posters)
+ * with factual descriptions—no fabricated dates, event titles, or unverified credits.
+ *
+ * Dimensions reflect true display orientation after EXIF rotation.
  */
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-item-01",
     category: "LIVE PERFORMANCES",
-    homepageFeatured: true,
-    span: "dominant",
+    homepageFeatured: false,
     momentLabel: "Full-Room Finale",
     caption: "Acoustic and electric guitars leading a shared closing chorus.",
     image: {
@@ -25,8 +26,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-item-02",
     category: "THE CROWD",
-    homepageFeatured: true,
-    span: "tall",
+    homepageFeatured: false,
     momentLabel: "Close Listening",
     caption: "Floor-seated listeners gathered quietly around the stage.",
     image: {
@@ -41,8 +41,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-item-03",
     category: "BACKSTAGE",
-    homepageFeatured: true,
-    span: "standard",
+    homepageFeatured: false,
     momentLabel: "Before Doors Open",
     caption: "Woven rugs, warm floor lamp, and the stage sign waiting for guests.",
     image: {
@@ -57,8 +56,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-item-04",
     category: "MEHFIL MOMENTS",
-    homepageFeatured: true,
-    span: "standard",
+    homepageFeatured: false,
     momentLabel: "Mountain Night",
     caption: "Acoustic strings beneath pine cones, string lights, and open night air.",
     image: {
@@ -73,8 +71,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-item-05",
     category: "LIVE PERFORMANCES",
-    homepageFeatured: true,
-    span: "standard",
+    homepageFeatured: false,
     momentLabel: "Unplugged Set",
     caption: "Warm winter shawl and solo acoustic chords beside the glowing stage box.",
     image: {
@@ -89,8 +86,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-item-06",
     category: "THE CROWD",
-    homepageFeatured: true,
-    span: "standard",
+    homepageFeatured: false,
     momentLabel: "In The Room",
     caption: "An entire hall leaning into an intimate unplugged performance.",
     image: {
@@ -105,8 +101,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-item-07",
     category: "MEHFIL MOMENTS",
-    homepageFeatured: true,
-    span: "wide",
+    homepageFeatured: false,
     momentLabel: "After The Show",
     caption: "Artists and listeners gathered on floor durries once the final chord fades.",
     image: {
@@ -120,9 +115,195 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-item-08",
+    category: "LIVE PERFORMANCES",
+    homepageFeatured: false,
+    momentLabel: "Acoustic Session · Ummeed",
+    caption: "Warm indoor unplugged set beside the glowing IndieMehfil lightbox.",
+    image: {
+      src: "/images/DSC03677.JPG",
+      alt: "Ummeed seated with an acoustic guitar performing live beside the illuminated IndieMehfil box",
+      width: 5304,
+      height: 7952,
+      orientation: "portrait",
+      objectPosition: "50% 25%",
+    },
+  },
+  {
+    id: "gal-item-09",
+    category: "THE CROWD",
+    homepageFeatured: true,
+    span: "dominant",
+    momentLabel: "Hands In The Air",
+    caption: "A packed room celebrating together after a high-energy live set.",
+    image: {
+      src: "/images/DAR00159.JPG",
+      alt: "Large smiling IndieMehfil crowd gathered behind musicians holding acoustic and red electric guitars",
+      width: 7008,
+      height: 4672,
+      orientation: "landscape",
+      objectPosition: "50% 35%",
+    },
+  },
+  {
+    id: "gal-item-10",
+    category: "LIVE PERFORMANCES",
+    homepageFeatured: true,
+    span: "standard",
+    momentLabel: "Brick Arch Stage",
+    caption: "Open-air evening performance beneath a warmly lit brick archway.",
+    image: {
+      src: "/images/DSC_0075.JPG",
+      alt: "Solo guitarist performing outdoors at night in front of a glowing brick arch window",
+      width: 6000,
+      height: 4000,
+      orientation: "landscape",
+      objectPosition: "50% 32%",
+    },
+  },
+  {
+    id: "gal-item-11",
     category: "BACKSTAGE",
     homepageFeatured: false,
+    momentLabel: "Quiet Rooftop",
+    caption: "An empty microphone stand and guitar waiting under warm strip lighting.",
+    image: {
+      src: "/images/DSC_0026.JPG",
+      alt: "Empty outdoor brick arch stage lit with warm lights before an IndieMehfil performance",
+      width: 6000,
+      height: 4000,
+      orientation: "landscape",
+      objectPosition: "50% 45%",
+    },
+  },
+  {
+    id: "gal-item-12",
+    category: "LIVE PERFORMANCES",
+    homepageFeatured: false,
+    momentLabel: "Acoustic Session · Mrinal Sippy",
+    caption: "Intimate live set captured mid-song in warm evening light.",
+    image: {
+      src: "/images/DSC03766.JPG",
+      alt: "Mrinal Sippy smiling while performing live with an acoustic guitar in a warm indoor room",
+      width: 5304,
+      height: 7952,
+      orientation: "portrait",
+      objectPosition: "50% 24%",
+    },
+  },
+  {
+    id: "gal-item-13",
+    category: "MEHFIL MOMENTS",
+    homepageFeatured: true,
+    span: "wide",
+    momentLabel: "Shared Frame",
+    caption: "Artists, hosts, listeners, and a four-legged guest after the final song.",
+    image: {
+      src: "/images/DAR00146 (1).JPG",
+      alt: "Smiling group portrait of IndieMehfil artists and attendees indoors with an acoustic guitar and a dog",
+      width: 7008,
+      height: 4672,
+      orientation: "landscape",
+      objectPosition: "50% 42%",
+    },
+  },
+  {
+    id: "gal-item-14",
+    category: "THE CROWD",
+    homepageFeatured: true,
+    span: "tall",
+    momentLabel: "Under Fairy Lights",
+    caption: "Artists and listeners sharing applause and laughter after the set.",
+    image: {
+      src: "/images/DSC03829.JPG",
+      alt: "Joyful crowd and artists smiling and clapping together beneath hanging fairy lights at night",
+      width: 5304,
+      height: 7952,
+      orientation: "portrait",
+      objectPosition: "50% 30%",
+    },
+  },
+  {
+    id: "gal-item-15",
+    category: "BACKSTAGE",
+    homepageFeatured: false,
+    momentLabel: "Setting The Room",
+    caption: "Guitar resting on a striped rug before the evening begins.",
+    image: {
+      src: "/images/IMG_4672.JPG",
+      alt: "Acoustic guitar on a striped rug beside a wooden chair, microphone stand, and IndieMehfil lightbox at Jugmug Thela",
+      width: 3456,
+      height: 5184,
+      orientation: "portrait",
+      objectPosition: "50% 50%",
+    },
+  },
+  {
+    id: "gal-item-16",
+    category: "LIVE PERFORMANCES",
+    homepageFeatured: true,
     span: "standard",
+    momentLabel: "Night Spotlight",
+    caption: "Reaching out to the crowd against open-air backlighting.",
+    image: {
+      src: "/images/DSC_0265.JPG",
+      alt: "Backlit acoustic guitarist gesturing to the audience outdoors beside the glowing IndieMehfil sign",
+      width: 6000,
+      height: 4000,
+      orientation: "landscape",
+      objectPosition: "62% 28%",
+    },
+  },
+  {
+    id: "gal-item-17",
+    category: "THE CROWD",
+    homepageFeatured: true,
+    span: "standard",
+    momentLabel: "Still Attention",
+    caption: "Listeners seated across rugs and chairs locked into an afternoon set.",
+    image: {
+      src: "/images/64431039-a769-43da-b1b9-066f681b1cb5.jpg",
+      alt: "Attentive audience seated on chairs and floor rugs watching an intimate daytime IndieMehfil session",
+      width: 3840,
+      height: 2160,
+      orientation: "landscape",
+      objectPosition: "50% 45%",
+    },
+  },
+  {
+    id: "gal-item-18",
+    category: "MEHFIL MOMENTS",
+    homepageFeatured: false,
+    momentLabel: "Winter Courtyard",
+    caption: "Artists and hosts lined up under glowing courtyard lights.",
+    image: {
+      src: "/images/DSC03582.JPG",
+      alt: "Artists and IndieMehfil organizers smiling together outdoors beside festive lights and winter decor",
+      width: 7952,
+      height: 5304,
+      orientation: "landscape",
+      objectPosition: "50% 35%",
+    },
+  },
+  {
+    id: "gal-item-19",
+    category: "LIVE PERFORMANCES",
+    homepageFeatured: true,
+    span: "standard",
+    momentLabel: "Barefoot Chords",
+    caption: "An unhurried indoor set framed by lamp light and woven rugs.",
+    image: {
+      src: "/images/IMG_0172.JPG",
+      alt: "Barefoot musician playing acoustic guitar on a small sofa beside a warm floor lamp and IndieMehfil sign",
+      width: 2592,
+      height: 1728,
+      orientation: "landscape",
+      objectPosition: "48% 35%",
+    },
+  },
+  {
+    id: "gal-item-20",
+    category: "BACKSTAGE",
+    homepageFeatured: false,
     momentLabel: "Live Capture",
     caption: "Behind the lens framing an outdoor night performance.",
     image: {
@@ -135,10 +316,39 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     },
   },
   {
-    id: "gal-item-09",
+    id: "gal-item-21",
     category: "MEHFIL MOMENTS",
     homepageFeatured: false,
-    span: "standard",
+    momentLabel: "Open Air Elevation",
+    caption: "Songwriting beneath pine cones, prayer flags, and crisp night skies.",
+    image: {
+      src: "/images/IMG_0081.JPG",
+      alt: "Musician singing outdoors at night on a woven rug beneath hanging pine cones and colorful flags",
+      width: 1728,
+      height: 2592,
+      orientation: "portrait",
+      objectPosition: "50% 35%",
+    },
+  },
+  {
+    id: "gal-item-22",
+    category: "THE CROWD",
+    homepageFeatured: false,
+    momentLabel: "From The Floor",
+    caption: "Looking across seated guests toward a solo acoustic stage.",
+    image: {
+      src: "/images/3af4957e-b2bd-49e8-9446-47fb1c75d7c5.jpg",
+      alt: "Over-the-shoulder view of floor-seated listeners watching a live acoustic guitarist",
+      width: 3000,
+      height: 4000,
+      orientation: "portrait",
+      objectPosition: "50% 45%",
+    },
+  },
+  {
+    id: "gal-item-23",
+    category: "MEHFIL MOMENTS",
+    homepageFeatured: false,
     momentLabel: "Fireside Circle",
     caption: "Listeners huddled close around campfires under the night sky.",
     image: {
@@ -151,12 +361,41 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     },
   },
   {
-    id: "gal-item-10",
+    id: "gal-item-24",
+    category: "BACKSTAGE",
+    homepageFeatured: false,
+    momentLabel: "From The Wings",
+    caption: "Capturing the moment as strings carry across the room.",
+    image: {
+      src: "/images/68f6f00c-23a6-44bf-bb67-ca6a1411a17b.jpg",
+      alt: "Acoustic guitarist performing indoors while a photographer frames the set from beside the stage",
+      width: 2160,
+      height: 3840,
+      orientation: "portrait",
+      objectPosition: "50% 38%",
+    },
+  },
+  {
+    id: "gal-item-25",
+    category: "LIVE PERFORMANCES",
+    homepageFeatured: false,
+    momentLabel: "Glasshouse Session",
+    caption: "Intimate acoustic vocals framed by warm pendant lights and glass walls.",
+    image: {
+      src: "/images/WhatsApp Image 2026-12-25 at 00.52.54.jpeg",
+      alt: "Acoustic guitarist singing live before seated guests inside a warm glass-walled venue",
+      width: 1600,
+      height: 1066,
+      orientation: "landscape",
+      objectPosition: "50% 30%",
+    },
+  },
+  {
+    id: "gal-item-26",
     category: "THE CROWD",
     homepageFeatured: false,
-    span: "standard",
     momentLabel: "Standing Circle",
-    caption: "Hands raised in rhythm inside a packed warehouse room.",
+    caption: "Hands raised in rhythm inside a packed listening room.",
     image: {
       src: "/images/web/IMG_0541.jpg",
       alt: "Crowd standing and clapping in a tight circle around live musicians indoors",
@@ -166,8 +405,82 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       objectPosition: "50% 45%",
     },
   },
+  {
+    id: "gal-item-27",
+    category: "LIVE PERFORMANCES",
+    homepageFeatured: false,
+    momentLabel: "Mid-Chorus Smile",
+    caption: "Original songs sung feet away from the first row.",
+    image: {
+      src: "/images/07b088a3-82b3-485a-a548-46e5c5795d4d.jpg",
+      alt: "Smiling acoustic guitarist performing live beside the glowing IndieMehfil stage box",
+      width: 3000,
+      height: 4000,
+      orientation: "portrait",
+      objectPosition: "50% 25%",
+    },
+  },
+  {
+    id: "gal-item-28",
+    category: "MEHFIL MOMENTS",
+    homepageFeatured: false,
+    momentLabel: "Quiet Close-Up",
+    caption: "Lost in the melody during an intimate evening performance.",
+    image: {
+      src: "/images/DSC03681.JPG",
+      alt: "Close-up portrait of Ummeed smiling while singing and playing acoustic guitar live",
+      width: 3448,
+      height: 5168,
+      orientation: "portrait",
+      objectPosition: "50% 25%",
+    },
+  },
+  {
+    id: "gal-item-29",
+    category: "THE CROWD",
+    homepageFeatured: false,
+    momentLabel: "Full House",
+    caption: "A wide perspective across seated listeners gathered for acoustic songs.",
+    image: {
+      src: "/images/480b942a-0808-4138-ac1d-cb8545901587.jpg",
+      alt: "Wide hall view from behind seated audience members facing a live acoustic performer",
+      width: 4000,
+      height: 3000,
+      orientation: "landscape",
+      objectPosition: "50% 48%",
+    },
+  },
+  {
+    id: "gal-item-30",
+    category: "MEHFIL MOMENTS",
+    homepageFeatured: false,
+    momentLabel: "One Room, One Frame",
+    caption: "Staying back after the last note for one shared photograph.",
+    image: {
+      src: "/images/IMG_0183.JPG",
+      alt: "Group photograph of IndieMehfil artists and listeners gathered indoors after an acoustic session",
+      width: 2592,
+      height: 1728,
+      orientation: "landscape",
+      objectPosition: "50% 40%",
+    },
+  },
 ];
+
+const HOMEPAGE_SPAN_ORDER: Record<
+  NonNullable<GalleryItem["span"]>,
+  number
+> = {
+  dominant: 0,
+  tall: 1,
+  standard: 2,
+  wide: 3,
+};
 
 export const HOMEPAGE_GALLERY_ITEMS = GALLERY_ITEMS.filter(
   (item) => item.homepageFeatured
+).sort(
+  (a, b) =>
+    (HOMEPAGE_SPAN_ORDER[a.span ?? "standard"] ?? 2) -
+    (HOMEPAGE_SPAN_ORDER[b.span ?? "standard"] ?? 2)
 );

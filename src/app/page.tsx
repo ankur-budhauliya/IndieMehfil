@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   artistsService,
   editorialService,
@@ -5,6 +6,12 @@ import {
   galleryService,
   travelService,
 } from "@/services";
+import {
+  SEO_DEFAULTS,
+  buildMusicEventSchema,
+  buildPageMetadata,
+} from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/about/AboutSection";
 import { FeaturedEventsSection } from "@/components/sections/FeaturedEventsSection";
@@ -12,6 +19,13 @@ import { TravelProjectsSection } from "@/components/travel/TravelProjectsSection
 import { ArtistSection } from "@/components/artists/ArtistSection";
 import { GallerySection } from "@/components/gallery/GallerySection";
 import { SubmitActSection } from "@/components/sections/SubmitActSection";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: SEO_DEFAULTS.homeTitle,
+  description: SEO_DEFAULTS.homeDescription,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default async function HomePage() {
   const [
@@ -33,6 +47,10 @@ export default async function HomePage() {
 
   return (
     <>
+      {featuredEvents.map((event) => (
+        <JsonLd key={event.id} data={buildMusicEventSchema(event)} />
+      ))}
+
       {/* 1. Hero */}
       <HeroSection />
 

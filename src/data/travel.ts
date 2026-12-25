@@ -34,9 +34,9 @@ export const TRAVEL_PROJECTS_CONTENT: TravelProjectsContent = {
       destinationNote:
         "Destination, route details, and artist lineup are shared per edition.",
       image: {
-        src: "/images/IMG_0009.JPG",
-        alt: "Acoustic guitarist performing outdoors at night beneath hanging lights and flags",
-        objectPosition: "55% 35%",
+        src: "/images/travel/env-coastal-sunset.jpg",
+        alt: "Travellers gathered around warm lanterns on a rocky coastal cliff with an acoustic guitarist at sunset",
+        objectPosition: "50% 50%",
       },
     },
     {
@@ -68,9 +68,9 @@ export const TRAVEL_PROJECTS_CONTENT: TravelProjectsContent = {
       destinationNote:
         "Current and upcoming edition details appear on the Travel Projects page.",
       image: {
-        src: "/images/IMG_0011.JPG",
-        alt: "Acoustic musician performing live outdoors at night with a camera operator filming",
-        objectPosition: "58% 35%",
+        src: "/images/travel/mountain-road.jpg",
+        alt: "Independent musicians carrying guitar cases together along the road between live sessions",
+        objectPosition: "50% 34%",
       },
     },
   ],
@@ -96,8 +96,8 @@ export const TRAVEL_PROJECTS_CONTENT: TravelProjectsContent = {
       title: "Open-Air Acoustic Gathering",
       description:
         "Intimate outdoor performance captured live beside string flags and timber seating.",
-      src: "/images/IMG_0009.JPG",
-      alt: "Guitarist performing outdoors under hanging flags and lights",
+      src: "/images/IMG_0081.JPG",
+      alt: "Guitarist performing outdoors on a woven rug beneath hanging pine cones and colorful prayer flags",
     },
   ],
   emptyUpcomingNotice: {
@@ -436,11 +436,11 @@ export const TRAVEL_PAGE_DATA: TravelPageData = {
         description:
           "Intimate independent music performances in extraordinary locations.",
         image: {
-          src: "/images/IMG_0076.JPG",
-          alt: "IndieMehfil outdoor acoustic session on woven rugs surrounded by seated listeners",
-          width: 2592,
-          height: 1728,
-          objectPosition: "50% 45%",
+          src: "/images/DSC_0075.JPG",
+          alt: "Guitarist performing an open-air evening acoustic set beneath an illuminated brick archway",
+          width: 6000,
+          height: 4000,
+          objectPosition: "50% 34%",
         },
       },
       {
@@ -512,11 +512,11 @@ export const TRAVEL_PAGE_DATA: TravelPageData = {
         caption: "IndieMehfil outdoor unplugged set with audiences gathered close.",
         span: "standard",
         image: {
-          src: "/images/IMG_0076.JPG",
-          alt: "Performer playing acoustic guitar on a woven outdoor rug beside the IndieMehfil lightbox",
-          width: 2592,
-          height: 1728,
-          objectPosition: "50% 45%",
+          src: "/images/DSC_0265.JPG",
+          alt: "Backlit acoustic guitarist reaching out to the audience beside the glowing IndieMehfil lightbox",
+          width: 6000,
+          height: 4000,
+          objectPosition: "60% 28%",
         },
       },
       {
